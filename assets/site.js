@@ -1,0 +1,70 @@
+/* Groba Capital · cabecera, pie y utilidades comunes (sin dependencias).
+   Cada página pone <body data-page="inicio|informes|cartera|contacto|legal" data-root="./ o ../">. */
+(function () {
+  var body = document.body;
+  var page = body.getAttribute("data-page") || "";
+  var root = body.getAttribute("data-root") || "./";
+
+  var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#2b2f33"/>' +
+    '<path d="M3 24 L11 12 L15 17 L20 8 L29 24 Z" fill="#f1efe9"/>' +
+    '<path d="M3 24 L11 12 L15 17 L20 8 L29 24" fill="none" stroke="#2f6b52" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+  var links = [
+    ["inicio", "index.html", "Inicio"],
+    ["informes", "informes.html", "Informes"],
+    ["cartera", "cartera.html", "Cartera"],
+    ["contacto", "contacto.html", "Contacto"]
+  ];
+
+  var head = document.getElementById("top");
+  if (head) {
+    head.className = "top";
+    head.innerHTML = '<div class="wrap"><a class="brand" href="' + root + 'index.html">' + LOGO +
+      '<div><b>Groba</b><span>Capital</span></div></a>' +
+      '<button class="burger" aria-expanded="false" aria-controls="menu">Menú</button>' +
+      '<nav class="menu" id="menu" aria-label="Principal">' +
+      links.map(function (l) {
+        return '<a href="' + root + l[1] + '"' + (l[0] === page ? ' class="on" aria-current="page"' : "") + ">" + l[2] + "</a>";
+      }).join("") + "</nav></div>";
+    var b = head.querySelector(".burger"), m = head.querySelector(".menu");
+    b.addEventListener("click", function () {
+      var open = m.classList.toggle("open");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  var foot = document.getElementById("foot");
+  if (foot) {
+    var C = window.GROBA || {};
+    foot.className = "foot";
+    foot.innerHTML = '<div class="wrap"><div><b>Groba Capital</b>' +
+      "<p>Análisis independiente de empresas y mercados. " +
+      "Groba Capital no es un fondo de inversión, no gestiona dinero de terceros y no presta asesoramiento financiero. " +
+      "Nada de lo publicado es una recomendación de compra o venta.</p>" +
+      "<p>© " + new Date().getFullYear() + " Groba Capital</p></div>" +
+      '<div class="links"><a href="' + root + 'informes.html">Informes</a><a href="' + root + 'cartera.html">Cartera</a>' +
+      '<a href="' + root + 'contacto.html">Contacto</a><a href="' + root + 'aviso-legal.html">Aviso legal</a>' +
+      (C.instagram ? '<a href="https://instagram.com/' + C.instagram + '" rel="noopener">Instagram @' + C.instagram + "</a>" : "") +
+      "</div></div>";
+  }
+})();
+
+/* Utilidades de formato (español) */
+window.G = {
+  MESES: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  fecha: function (iso) {
+    var p = String(iso).split("-");
+    return p.length === 3 ? (+p[2]) + " " + this.MESES[+p[1] - 1] + " " + p[0] : iso;
+  },
+  pct: function (x, dec, sign) {
+    if (x === null || x === undefined || isNaN(x)) return "—";
+    var s = (x * 100).toFixed(dec === undefined ? 1 : dec).replace(".", ",").replace("-", "−");
+    return (sign && x > 0 ? "+" : "") + s + " %";
+  },
+  cls: function (x) { return x > 0 ? "up" : x < 0 ? "down" : ""; },
+  esc: function (s) {
+    return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+};

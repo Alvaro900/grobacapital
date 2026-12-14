@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Groba Capital</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contacto" data-root="./">
+<header id="top"></header>
+<main>
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow">Contacto</div>
+    <h1>Hablemos.</h1>
+    <p class="lead">Para comentarios sobre un informe, propuestas o prensa. No respondemos consultas sobre qué comprar o vender: no damos asesoramiento.</p>
+  </div></div>
+  <section class="block"><div class="wrap"><div class="contact" id="contacto"></div></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="datos/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  (function () {
+    var C = window.GROBA || {}, h = "";
+    if (C.email) h += "<div class='card'><div class='l'>Correo</div><a href='mailto:" + G.esc(C.email) + "'>" + G.esc(C.email) + "</a></div>";
+    if (C.instagram) h += "<div class='card'><div class='l'>Instagram</div><a href='https://instagram.com/" + G.esc(C.instagram) + "' rel='noopener'>@" + G.esc(C.instagram) + "</a></div>";
+    document.getElementById("contacto").innerHTML = h || "<div class='empty' style='grid-column:1/-1'>Datos de contacto próximamente.</div>";
+  })();
+</script>
+</body>
+</html>

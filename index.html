@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groba Capital · Análisis independiente</title>
+<meta name="description" content="Groba Capital: análisis independiente de mercados y empresas, y una cartera pública. No es un fondo ni asesoramiento.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="inicio" data-root="./">
+<header id="top"></header>
+
+<main>
+  <section class="hero">
+    <svg class="ridge" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 300 L0 210 L120 150 L210 190 L330 95 L430 160 L520 120 L640 40 L760 150 L860 110 L980 175 L1080 130 L1200 170 L1200 300 Z" fill="#23272b"/>
+      <path d="M0 300 L0 250 L150 205 L280 235 L420 180 L560 225 L700 170 L840 215 L980 190 L1100 230 L1200 205 L1200 300 Z" fill="#1d2124"/>
+    </svg>
+    <div class="wrap">
+      <div class="kicker">Groba Capital · Análisis independiente</div>
+      <h1>Análisis independiente de los mercados.</h1>
+      <p>Informes y análisis sobre empresas y mercados.</p>
+      <div class="cta">
+        <a class="btn solid" href="informes.html">Leer los informes</a>
+        <a class="btn line" href="cartera.html">Ver la cartera</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Últimos informes</div>
+      <h2>Publicados recientemente.</h2>
+      <div id="ultimos" style="margin-top:24px"></div>
+      <p style="margin-top:22px"><a href="informes.html">Todos los informes →</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="eyebrow">Cartera pública</div>
+          <h2>Los resultados, a la vista.</h2>
+          <p class="lead">Publicamos la evolución de la cartera, en los días buenos y en los malos. Sólo la rentabilidad, en porcentaje.</p>
+          <p style="margin-top:20px"><a href="cartera.html">Ver la cartera →</a></p>
+        </div>
+        <div id="resumen-cartera"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Principios</div>
+      <div class="grid g3" style="margin-top:20px">
+        <div class="pillar"><h3>Criterio propio</h3><p>Publicamos lo que consideramos relevante, cuando lo consideramos relevante.</p></div>
+        <div class="pillar"><h3>Todo el historial</h3><p>La rentabilidad de la cartera se publica completa, sin borrar los días malos.</p></div>
+        <div class="pillar"><h3>Independencia</h3><p>No cobramos de las empresas que analizamos ni gestionamos dinero de nadie.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+<script src="datos/config.js"></script>
+<script src="datos/informes.js"></script>
+<script src="datos/cartera.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/informes.js"></script>
+<script src="assets/cartera.js"></script>
+<script>
+  GrobaInformes.lista(document.getElementById("ultimos"), 3);
+  GrobaCartera.resumen(document.getElementById("resumen-cartera"));
+</script>
+</body>
+</html>

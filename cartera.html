@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartera · Groba Capital</title>
+<meta name="description" content="Cartera pública de Groba Capital: rentabilidad acumulada y variación diaria, en porcentaje.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cartera" data-root="./">
+<header id="top"></header>
+<main>
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow">Cartera pública · Transparencia de resultados</div>
+    <h1>Cartera Groba.</h1>
+    <p class="lead">Rentabilidad acumulada y variación de cada día, en los días buenos y en los malos. Sólo se publica la rentabilidad en porcentaje.</p>
+    <p class="meta" id="cartera-info"></p>
+  </div></div>
+  <section class="block"><div class="wrap">
+    <div id="kpis"></div>
+    <div class="chart" id="grafico"></div>
+    <div class="callout" style="margin-top:44px">
+      Groba Capital no es un fondo de inversión, no gestiona dinero de terceros y no presta asesoramiento financiero.
+      Esta cartera se publica sólo para que pueda juzgarse el análisis. No es una invitación a copiarla ni una
+      recomendación de compra o venta. Rentabilidades pasadas no garantizan rentabilidades futuras.
+    </div>
+    <p class="note">Cómo se calcula: la rentabilidad acumulada compara el valor de la cartera de la última fecha con el del primer día;
+      la del último día, con el día anterior. La máxima caída es el mayor descenso desde un máximo previo. Las aportaciones o
+      retiradas de dinero no cuentan como rentabilidad.</p>
+  </div></section>
+</main>
+<footer id="foot"></footer>
+<script src="datos/config.js"></script>
+<script src="datos/cartera.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/cartera.js"></script>
+<script>GrobaCartera.pagina();</script>
+</body>
+</html>

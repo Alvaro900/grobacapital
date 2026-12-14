@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informes · Groba Capital</title>
+<meta name="description" content="Informes y análisis de Groba Capital.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="informes" data-root="./">
+<header id="top"></header>
+<main>
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow">Informes</div>
+    <h1>Análisis publicados.</h1>
+    <p class="lead">Informes y análisis sobre empresas y mercados. Son opiniones informativas, no recomendaciones de compra o venta.</p>
+  </div></div>
+  <section class="block"><div class="wrap"><div id="lista"></div></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="datos/config.js"></script>
+<script src="datos/informes.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/informes.js"></script>
+<script>GrobaInformes.lista(document.getElementById("lista"));</script>
+</body>
+</html>
