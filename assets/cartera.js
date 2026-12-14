@@ -1,76 +1,252 @@
 /* Cálculos y gráfico de la cartera a partir de datos/cartera.js. Sólo rentabilidad en porcentaje:
-   no se publican posiciones, instrumentos ni operaciones. */
+   no se publican posiciones, instrumentos ni operaciones.
+   Gráfico según la guía dataviz: una sola escala (rentabilidad acumulada en %, cartera e índice en base común),
+   líneas de 2 px, punto final de 8 px con anillo del color del fondo, rejilla fina y sólida, referencia 0 % discontinua
+   con su nombre, leyenda + etiquetas al final de cada línea, cruz con tooltip (ratón, dedo y teclado) y vista de tabla.
+   Colores validados con validate_palette.js sobre el fondo #f6f4ee: cartera #14724a, índice #8d8b84 (gris de referencia). */
 window.GrobaCartera = (function () {
   var C = window.CARTERA || {};
   var V = (C.valores || []).filter(function (x) { return x && x.fecha && x.valor > 0; })
     .sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
+  var COL = { cartera: "#14724a", indice: "#8d8b84", grid: "#e3dfd4", ink2: "#62645f", surface: "#f6f4ee" };
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function hasIdx() { return V.length > 1 && V[0].indice > 0 && V[V.length - 1].indice > 0; }
 
   function stats() {
     if (!V.length) return null;
     var first = V[0], last = V[V.length - 1], prev = V.length > 1 ? V[V.length - 2] : null;
     var peak = -Infinity, dd = 0;
     V.forEach(function (x) { peak = Math.max(peak, x.valor); dd = Math.min(dd, x.valor / peak - 1); });
-    var idx = V.filter(function (x) { return x.indice > 0; });
-    var idxRet = idx.length > 1 && idx[0].fecha === first.fecha ? last.indice / first.indice - 1 : null;
     return {
       desde: first.fecha, hasta: last.fecha,
       acumulada: last.valor / first.valor - 1,
       dia: prev ? last.valor / prev.valor - 1 : null,
       diaFecha: last.fecha,
       caida: dd,
-      indice: last.indice > 0 ? idxRet : null
+      indice: hasIdx() ? last.indice / first.indice - 1 : null
     };
   }
 
-  function kpi(l, v, s, c) {
-    return "<div class='kpi'><div class='l'>" + l + "</div><div class='v " + (c || "") + "'>" + v + "</div>" +
+  /* Cifra con flecha de dirección (icono + color, nunca sólo color); la cifra va en tinta de texto. */
+  function signed(x, dec) {
+    if (x === null || x === undefined || isNaN(x)) return "<span class='num'>—</span>";
+    var dir = x > 0 ? "up" : x < 0 ? "down" : "flat";
+    var arrow = x > 0 ? "▲" : x < 0 ? "▼" : "";
+    return (arrow ? "<span class='dir " + dir + "' aria-hidden='true'>" + arrow + "</span>" : "") +
+      "<span class='num'>" + G.pct(x, dec, true) + "</span>";
+  }
+  function tile(l, x, dec, s, hero) {
+    return "<div class='kpi" + (hero ? " big" : "") + "'><div class='l'>" + l + "</div><div class='v'>" + signed(x, dec) + "</div>" +
       (s ? "<div class='s'>" + s + "</div>" : "") + "</div>";
   }
 
-  function chart(el) {
-    if (V.length < 2) { el.innerHTML = ""; return; }
-    var W = Math.max(300, Math.round(el.clientWidth || 960)), H = W < 600 ? 230 : 320, L = 48, R = 10, T = 14, B = 28;
-    var hasIdx = V[0].indice > 0 && V[V.length - 1].indice > 0;
-    var p = V.map(function (x) { return x.valor / V[0].valor * 100; });
-    var q = hasIdx ? V.map(function (x) { return x.indice > 0 ? x.indice / V[0].indice * 100 : null; }) : [];
-    var all = p.concat(q.filter(function (x) { return x !== null; }));
-    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
-    var pad = Math.max((hi - lo) * 0.12, 0.5); lo -= pad; hi += pad;
-    var X = function (i) { return L + (W - L - R) * (V.length === 1 ? 0 : i / (V.length - 1)); };
-    var Y = function (v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); };
-    var path = function (arr) {
-      var d = "", pen = false;
-      arr.forEach(function (v, i) { if (v === null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1) + " "; pen = true; });
-      return d;
-    };
-    var g = "";
-    for (var k = 0; k <= 4; k++) {
-      var v = lo + (hi - lo) * k / 4, y = Y(v);
-      g += "<line x1='" + L + "' x2='" + (W - R) + "' y1='" + y.toFixed(1) + "' y2='" + y.toFixed(1) + "' stroke='#e3dfd4'/>" +
-        "<text x='" + (L - 8) + "' y='" + (y + 4).toFixed(1) + "' text-anchor='end' font-size='11' fill='#7a7c7b' font-family='Geist, system-ui, sans-serif'>" + G.pct(v / 100 - 1, 0, true) + "</text>";
-    }
-    g += "<line x1='" + L + "' x2='" + (W - R) + "' y1='" + Y(100).toFixed(1) + "' y2='" + Y(100).toFixed(1) + "' stroke='#9a9c9b' stroke-dasharray='3 4'/>";
-    g += "<text x='" + L + "' y='" + (H - 8) + "' font-size='11' fill='#7a7c7b' font-family='Geist, system-ui, sans-serif'>" + G.fecha(V[0].fecha) + "</text>" +
-      "<text x='" + (W - R) + "' y='" + (H - 8) + "' font-size='11' fill='#7a7c7b' font-family='Geist, system-ui, sans-serif' text-anchor='end'>" + G.fecha(V[V.length - 1].fecha) + "</text>";
-    if (hasIdx) g += "<path d='" + path(q) + "' fill='none' stroke='#9a9c9b' stroke-width='1.6'/>";
-    g += "<path d='" + path(p) + "' fill='none' stroke='#1f4d3a' stroke-width='2.4' stroke-linejoin='round'/>";
-    el.innerHTML = "<div class='legend'><span><i style='background:#1f4d3a'></i>" + G.esc(C.nombre || "Cartera") + "</span>" +
-      (hasIdx ? "<span><i style='background:#9a9c9b'></i>" + G.esc(C.indiceNombre || "Índice") + "</span>" : "") + "</div>" +
-      "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='Rentabilidad acumulada de la cartera'>" + g + "</svg>";
+  /* Escala con marcas redondas (1, 2, 2,5 o 5 × 10^n) */
+  function ticks(lo, hi, n) {
+    var raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+    var step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+    var a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, out = [];
+    for (var v = a; v <= b + step / 2; v += step) out.push(+v.toFixed(10));
+    return out;
   }
 
-  function kpis(el) {
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function chart(box) {
+    box.textContent = "";
+    if (V.length < 2) return;
+    var idx = hasIdx();
+    // rentabilidad acumulada en % (base común: 0 % el primer día)
+    var p = V.map(function (x) { return (x.valor / V[0].valor - 1) * 100; });
+    var q = idx ? V.map(function (x) { return x.indice > 0 ? (x.indice / V[0].indice - 1) * 100 : null; }) : [];
+    var all = p.concat(q.filter(function (v) { return v !== null; })).concat([0]);
+    var tk = ticks(Math.min.apply(null, all), Math.max.apply(null, all), 4);
+    var lo = tk[0], hi = tk[tk.length - 1];
+
+    var W = Math.max(300, Math.round(box.clientWidth || 960)), small = W < 600;
+    var H = small ? 240 : 330, L = 44, T = 14, B = 30;
+    var R = small ? 64 : 96;                      // hueco a la derecha para las etiquetas finales
+    var X = function (i) { return L + (W - L - R) * i / (V.length - 1); };
+    var Y = function (v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); };
+
+    // Leyenda (dos series: siempre; claves de línea)
+    var leg = document.createElement("div");
+    leg.className = "legend";
+    [["cartera", C.nombre || "Cartera"], idx ? ["indice", C.indiceNombre || "Índice"] : null].forEach(function (s) {
+      if (!s) return;
+      var sp = document.createElement("span"), i = document.createElement("i");
+      i.style.background = COL[s[0]];
+      sp.appendChild(i); sp.appendChild(document.createTextNode(s[1]));
+      leg.appendChild(sp);
+    });
+    box.appendChild(leg);
+
+    var wrap = document.createElement("div");
+    wrap.className = "plot";
+    box.appendChild(wrap);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img",
+      "aria-label": "Rentabilidad acumulada de " + (C.nombre || "la cartera") + (idx ? " frente a " + (C.indiceNombre || "el índice") : "") +
+        " desde el " + G.fecha(V[0].fecha) + " hasta el " + G.fecha(V[V.length - 1].fecha) + ". Los datos están en la vista de tabla." }, wrap);
+    var font = "Geist, system-ui, sans-serif";
+
+    // Rejilla (fina, sólida) y marcas del eje Y
+    tk.forEach(function (v) {
+      if (Math.abs(v) < 1e-9) return;
+      el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: COL.grid, "stroke-width": 1 }, svg);
+      var t = el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: COL.ink2, "font-family": font }, svg);
+      t.textContent = G.pct(v / 100, Math.abs(v) < 1 && v % 1 ? 1 : 0, true);
+    });
+    // Referencia 0 % (discontinua, tinta secundaria, con su nombre)
+    el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: COL.ink2, "stroke-width": 1.5, "stroke-dasharray": "6 4", opacity: .55 }, svg);
+    var z = el("text", { x: L - 8, y: Y(0) + 4, "text-anchor": "end", "font-size": 11, fill: COL.ink2, "font-family": font, "font-weight": 500 }, svg);
+    z.textContent = "0 %";
+    // Fechas del eje X: primera y última
+    [[0, "start"], [V.length - 1, "end"]].forEach(function (a) {
+      var t = el("text", { x: X(a[0]), y: H - 8, "text-anchor": a[1], "font-size": 11, fill: COL.ink2, "font-family": font }, svg);
+      t.textContent = G.fecha(V[a[0]].fecha);
+    });
+
+    function line(arr, color) {
+      var d = "", pen = false;
+      arr.forEach(function (v, i) {
+        if (v === null) { pen = false; return; }
+        d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1) + " "; pen = true;
+      });
+      el("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    }
+    if (idx) line(q, COL.indice);
+    line(p, COL.cartera);
+
+    // Punto final + etiqueta (nombre corto y valor) al final de cada línea
+    var ends = [{ v: p[p.length - 1], c: COL.cartera, n: "Cartera" }];
+    if (idx && q[q.length - 1] !== null) ends.push({ v: q[q.length - 1], c: COL.indice, n: C.indiceNombre || "Índice" });
+    ends.forEach(function (e) {
+      e.y = Y(e.v);
+      el("circle", { cx: X(V.length - 1), cy: e.y, r: 4, fill: e.c, stroke: COL.surface, "stroke-width": 2 }, svg);
+    });
+    // si las etiquetas chocan, se separan con una línea guía hasta su punto
+    if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 30) {
+      var up = ends[0].y <= ends[1].y ? 0 : 1, mid = (ends[0].y + ends[1].y) / 2;
+      ends[up].ly = mid - 15; ends[1 - up].ly = mid + 15;
+    }
+    ends.forEach(function (e) {
+      var ly = e.ly !== undefined ? e.ly : e.y, lx = X(V.length - 1) + 10;
+      if (e.ly !== undefined) el("line", { x1: X(V.length - 1) + 5, y1: e.y, x2: lx - 2, y2: ly, stroke: COL.ink2, "stroke-width": 1, opacity: .6 }, svg);
+      var t = el("text", { x: lx, y: ly - 1, "font-size": small ? 11 : 12, fill: "#17191a", "font-family": font, "font-weight": 600 }, svg);
+      t.textContent = G.pct(e.v / 100, 1, true);
+      var n = el("text", { x: lx, y: ly + 12, "font-size": 10.5, fill: COL.ink2, "font-family": font }, svg);
+      n.textContent = e.n;
+    });
+
+    // Capa de interacción: cruz que busca la fecha más cercana + tooltip (ratón, dedo y teclado)
+    var cross = el("line", { y1: T, y2: H - B, stroke: COL.ink2, "stroke-width": 1, opacity: 0 }, svg);
+    var dotP = el("circle", { r: 4, fill: COL.cartera, stroke: COL.surface, "stroke-width": 2, opacity: 0 }, svg);
+    var dotQ = idx ? el("circle", { r: 4, fill: COL.indice, stroke: COL.surface, "stroke-width": 2, opacity: 0 }, svg) : null;
+    var hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent", tabindex: 0,
+      "aria-label": "Recorre los días con las flechas", style: "cursor:crosshair;outline:none" }, svg);
+    var tip = document.createElement("div");
+    tip.className = "tip"; tip.setAttribute("role", "status"); tip.hidden = true;
+    wrap.appendChild(tip);
+    var cur = V.length - 1;
+
+    function row(color, val, name, dec) {
+      var r = document.createElement("div"); r.className = "row";
+      var k = document.createElement("i"); k.style.background = color;
+      var b = document.createElement("b"); b.textContent = G.pct(val, dec, true);
+      var s = document.createElement("span"); s.textContent = name;
+      r.appendChild(k); r.appendChild(b); r.appendChild(s);
+      return r;
+    }
+    function show(i) {
+      cur = Math.max(0, Math.min(V.length - 1, i));
+      var x = X(cur);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("opacity", .5);
+      dotP.setAttribute("cx", x); dotP.setAttribute("cy", Y(p[cur])); dotP.setAttribute("opacity", 1);
+      if (dotQ && q[cur] !== null) { dotQ.setAttribute("cx", x); dotQ.setAttribute("cy", Y(q[cur])); dotQ.setAttribute("opacity", 1); }
+      tip.textContent = "";
+      var h = document.createElement("div"); h.className = "d"; h.textContent = G.fecha(V[cur].fecha); tip.appendChild(h);
+      tip.appendChild(row(COL.cartera, p[cur] / 100, C.nombre || "Cartera", 2));
+      if (idx && q[cur] !== null) tip.appendChild(row(COL.indice, q[cur] / 100, C.indiceNombre || "Índice", 2));
+      if (cur > 0) {
+        var dd = document.createElement("div"); dd.className = "s";
+        dd.textContent = "Día: " + G.pct(V[cur].valor / V[cur - 1].valor - 1, 2, true);
+        tip.appendChild(dd);
+      }
+      tip.hidden = false;
+      var sc = wrap.clientWidth / W, left = x * sc + 14, tw = tip.offsetWidth;
+      if (left + tw > wrap.clientWidth) left = x * sc - tw - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = (T * sc) + "px";
+    }
+    function hide() {
+      tip.hidden = true;
+      [cross, dotP, dotQ].forEach(function (n) { if (n) n.setAttribute("opacity", 0); });
+    }
+    function fromEvent(ev) {
+      var r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width;
+      return Math.round((x - L) / (W - L - R) * (V.length - 1));
+    }
+    hit.addEventListener("pointermove", function (ev) { show(fromEvent(ev)); });
+    hit.addEventListener("pointerdown", function (ev) { show(fromEvent(ev)); });
+    hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", function () { show(cur); });
+    hit.addEventListener("blur", hide);
+    hit.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { show(cur - 1); ev.preventDefault(); }
+      else if (ev.key === "ArrowRight") { show(cur + 1); ev.preventDefault(); }
+      else if (ev.key === "Home") { show(0); ev.preventDefault(); }
+      else if (ev.key === "End") { show(V.length - 1); ev.preventDefault(); }
+      else if (ev.key === "Escape") { hide(); }
+    });
+
+    // Vista de tabla (el gemelo accesible del gráfico)
+    var btn = document.createElement("button");
+    btn.className = "tablebtn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "Ver los datos en tabla";
+    var tbl = document.createElement("div"); tbl.className = "datatable"; tbl.hidden = true;
+    var t = document.createElement("table"); t.className = "t";
+    var thead = t.createTHead().insertRow();
+    ["Fecha", C.nombre || "Cartera", "Día", idx ? (C.indiceNombre || "Índice") : null].forEach(function (h, j) {
+      if (h === null) return;
+      var th = document.createElement("th"); th.textContent = h; if (j) th.className = "r"; thead.appendChild(th);
+    });
+    var tb = t.createTBody();
+    V.slice().reverse().forEach(function (x, k) {
+      var i = V.length - 1 - k, tr = tb.insertRow();
+      [G.fecha(x.fecha), G.pct(p[i] / 100, 2, true), i ? G.pct(x.valor / V[i - 1].valor - 1, 2, true) : "—",
+        idx ? (q[i] === null ? "—" : G.pct(q[i] / 100, 2, true)) : null].forEach(function (v, j) {
+        if (v === null) return;
+        var td = tr.insertCell(); td.textContent = v; if (j) td.className = "r";
+      });
+    });
+    tbl.appendChild(t);
+    btn.addEventListener("click", function () {
+      tbl.hidden = !tbl.hidden;
+      btn.setAttribute("aria-expanded", tbl.hidden ? "false" : "true");
+      btn.textContent = tbl.hidden ? "Ver los datos en tabla" : "Ocultar la tabla";
+    });
+    box.appendChild(btn);
+    box.appendChild(tbl);
+  }
+
+  function kpis(box) {
     var s = stats();
     if (!s) {
-      el.innerHTML = G.vacio("La cartera empieza pronto", "Aquí se publicará su rentabilidad acumulada y la variación de cada día.");
+      box.innerHTML = G.vacio("La cartera empieza pronto", "Aquí se publicará su rentabilidad acumulada y la variación de cada día.");
       return null;
     }
-    el.innerHTML = "<div class='kpis'>" +
-      kpi("Rentabilidad acumulada", G.pct(s.acumulada, 1, true), "desde el " + G.fecha(s.desde), G.cls(s.acumulada)) +
-      kpi("Último día", G.pct(s.dia, 2, true), G.fecha(s.diaFecha), G.cls(s.dia)) +
-      kpi("Máxima caída", G.pct(s.caida, 1, true), "desde un máximo", s.caida < 0 ? "down" : "") +
-      kpi(G.esc(C.indiceNombre || "Índice"), G.pct(s.indice, 1, true), "mismo periodo", G.cls(s.indice)) +
-      "</div>";
+    box.innerHTML = "<div class='kpis'>" +
+      tile("Rentabilidad acumulada", s.acumulada, 1, "desde el " + G.fecha(s.desde), true) +
+      "<div class='kpi-side'>" +
+      tile("Último día", s.dia, 2, G.fecha(s.diaFecha)) +
+      tile("Máxima caída", s.caida, 1, "desde un máximo") +
+      (s.indice !== null ? tile(G.esc(C.indiceNombre || "Índice"), s.indice, 1, "mismo periodo") : "") +
+      "</div></div>";
     return s;
   }
 
@@ -82,19 +258,19 @@ window.GrobaCartera = (function () {
           (V.length ? "<span>Actualizada el " + G.fecha(V[V.length - 1].fecha) + "</span>" : "");
       }
       kpis(document.getElementById("kpis"));
-      var gr = document.getElementById("grafico"), w0 = 0;
+      var gr = document.getElementById("grafico"), w0 = gr.clientWidth;
+      gr.style.display = V.length < 2 ? "none" : "";
       chart(gr);
       window.addEventListener("resize", function () {  // redibuja al cambiar el ancho (móvil girado, ventana)
         var w = gr.clientWidth; if (Math.abs(w - w0) > 40) { w0 = w; chart(gr); }
       });
-      gr.style.display = V.length < 2 ? "none" : "";
     },
-    resumen: function (el) {
+    resumen: function (box) {
       var s = stats();
-      if (!s) { el.innerHTML = G.vacio("La cartera empieza pronto", "Se publicará la rentabilidad acumulada y la del último día."); return; }
-      el.innerHTML = "<div class='kpis two'>" +
-        kpi("Rentabilidad acumulada", G.pct(s.acumulada, 1, true), "desde el " + G.fecha(s.desde), G.cls(s.acumulada)) +
-        kpi("Último día", G.pct(s.dia, 2, true), G.fecha(s.diaFecha), G.cls(s.dia)) + "</div>";
+      if (!s) { box.innerHTML = G.vacio("La cartera empieza pronto", "Se publicará la rentabilidad acumulada y la del último día."); return; }
+      box.innerHTML = "<div class='kpis two'>" +
+        tile("Rentabilidad acumulada", s.acumulada, 1, "desde el " + G.fecha(s.desde)) +
+        tile("Último día", s.dia, 2, G.fecha(s.diaFecha)) + "</div>";
     }
   };
 })();
