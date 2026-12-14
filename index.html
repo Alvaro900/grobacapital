@@ -4,61 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Groba Capital · Análisis independiente</title>
-<meta name="description" content="Groba Capital: análisis independiente de mercados y empresas, y una cartera pública. No es un fondo ni asesoramiento.">
+<meta name="description" content="Groba Capital: informes y análisis sobre empresas y mercados, y una cartera pública. No es un fondo ni asesoramiento.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Groba Capital · Análisis independiente">
+<meta property="og:description" content="Groba Capital: informes y análisis sobre empresas y mercados, y una cartera pública. No es un fondo ni asesoramiento.">
+<meta name="theme-color" content="#25292c">
+<meta property="og:site_name" content="Groba Capital">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="inicio" data-root="./">
+<a class="skip" href="#main">Saltar al contenido</a>
 <header id="top"></header>
 
-<main>
+<main id="main">
   <section class="hero">
     <svg class="ridge" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 300 L0 210 L120 150 L210 190 L330 95 L430 160 L520 120 L640 40 L760 150 L860 110 L980 175 L1080 130 L1200 170 L1200 300 Z" fill="#23272b"/>
-      <path d="M0 300 L0 250 L150 205 L280 235 L420 180 L560 225 L700 170 L840 215 L980 190 L1100 230 L1200 205 L1200 300 Z" fill="#1d2124"/>
+      <path d="M0 300 L0 205 L120 150 L210 186 L330 96 L430 158 L520 122 L640 44 L760 150 L860 112 L980 172 L1080 132 L1200 168 L1200 300 Z" fill="#2b302f"/>
+      <path d="M0 300 L0 248 L150 206 L280 234 L420 182 L560 224 L700 172 L840 214 L980 190 L1100 228 L1200 206 L1200 300 Z" fill="#1e2124"/>
     </svg>
     <div class="wrap">
-      <div class="kicker">Groba Capital · Análisis independiente</div>
-      <h1>Análisis independiente de los mercados.</h1>
-      <p>Informes y análisis sobre empresas y mercados.</p>
-      <div class="cta">
-        <a class="btn solid" href="informes.html">Leer los informes</a>
-        <a class="btn line" href="cartera.html">Ver la cartera</a>
+      <div class="kicker rise">Groba Capital · Desde 2026</div>
+      <h1 class="rise d1">Análisis <em>independiente</em> de los mercados.</h1>
+      <p class="rise d2">Informes y análisis sobre empresas y mercados.</p>
+      <div class="cta rise d3">
+        <a class="btn solid" href="informes.html">Leer los informes <span class="arr" aria-hidden="true">→</span></a>
+        <a class="textlink" href="cartera.html">Ver la cartera</a>
       </div>
     </div>
   </section>
 
   <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Últimos informes</div>
-      <h2>Publicados recientemente.</h2>
-      <div id="ultimos" style="margin-top:24px"></div>
-      <p style="margin-top:22px"><a href="informes.html">Todos los informes →</a></p>
+    <div class="wrap split">
+      <div class="side">
+        <div class="eyebrow">Informes</div>
+        <h2>Últimos análisis publicados.</h2>
+        <a class="more" href="informes.html">Todos los informes <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div id="ultimos"></div>
     </div>
   </section>
 
   <section class="block">
-    <div class="wrap">
-      <div class="grid g2" style="align-items:start">
-        <div>
-          <div class="eyebrow">Cartera pública</div>
-          <h2>Los resultados, a la vista.</h2>
-          <p class="lead">Publicamos la evolución de la cartera, en los días buenos y en los malos. Sólo la rentabilidad, en porcentaje.</p>
-          <p style="margin-top:20px"><a href="cartera.html">Ver la cartera →</a></p>
-        </div>
-        <div id="resumen-cartera"></div>
+    <div class="wrap split">
+      <div class="side">
+        <div class="eyebrow">Cartera pública</div>
+        <h2>Los resultados, a la vista.</h2>
+        <p class="lead">La evolución de la cartera, en los días buenos y en los malos. Sólo la rentabilidad, en porcentaje.</p>
+        <a class="more" href="cartera.html">Ver la cartera <span class="arr" aria-hidden="true">→</span></a>
       </div>
+      <div id="resumen-cartera"></div>
     </div>
   </section>
 
   <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Principios</div>
-      <div class="grid g3" style="margin-top:20px">
-        <div class="pillar"><h3>Criterio propio</h3><p>Publicamos lo que consideramos relevante, cuando lo consideramos relevante.</p></div>
-        <div class="pillar"><h3>Todo el historial</h3><p>La rentabilidad de la cartera se publica completa, sin borrar los días malos.</p></div>
-        <div class="pillar"><h3>Independencia</h3><p>No cobramos de las empresas que analizamos ni gestionamos dinero de nadie.</p></div>
+    <div class="wrap split">
+      <div class="side">
+        <div class="eyebrow">Principios</div>
+        <h2>Cómo trabajamos.</h2>
       </div>
+      <ol class="principles">
+        <li><h3>Criterio propio</h3><p>Publicamos lo que consideramos relevante, cuando lo consideramos relevante.</p></li>
+        <li><h3>Todo el historial</h3><p>La rentabilidad de la cartera se publica completa, sin borrar los días malos.</p></li>
+        <li><h3>Independencia</h3><p>No cobramos de las empresas que analizamos ni gestionamos dinero de nadie.</p></li>
+      </ol>
     </div>
   </section>
 </main>

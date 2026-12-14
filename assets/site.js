@@ -62,6 +62,11 @@ window.G = {
     return (sign && x > 0 ? "+" : "") + s + " %";
   },
   cls: function (x) { return x > 0 ? "up" : x < 0 ? "down" : ""; },
+  vacio: function (titulo, texto) {
+    return "<div class='empty'><svg viewBox='0 0 44 44' aria-hidden='true'><rect x='.5' y='.5' width='43' height='43' rx='5' fill='none' stroke='#cfc9bb'/>" +
+      "<path d='M8 32 L17 20 L22 26 L28 15 L36 32' fill='none' stroke='#2c6a51' stroke-width='1.6' stroke-linejoin='round'/></svg>" +
+      "<div><b>" + this.esc(titulo) + "</b><p>" + this.esc(texto) + "</p></div></div>";
+  },
   esc: function (s) {
     return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];

@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto · Groba Capital</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Contacto · Groba Capital">
+<meta name="theme-color" content="#25292c">
+<meta property="og:site_name" content="Groba Capital">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="contacto" data-root="./">
+<a class="skip" href="#main">Saltar al contenido</a>
 <header id="top"></header>
-<main>
+<main id="main">
   <div class="pagehead"><div class="wrap">
     <div class="eyebrow">Contacto</div>
     <h1>Hablemos.</h1>
@@ -23,9 +32,10 @@
 <script>
   (function () {
     var C = window.GROBA || {}, h = "";
-    if (C.email) h += "<div class='card'><div class='l'>Correo</div><a href='mailto:" + G.esc(C.email) + "'>" + G.esc(C.email) + "</a></div>";
-    if (C.instagram) h += "<div class='card'><div class='l'>Instagram</div><a href='https://instagram.com/" + G.esc(C.instagram) + "' rel='noopener'>@" + G.esc(C.instagram) + "</a></div>";
-    document.getElementById("contacto").innerHTML = h || "<div class='empty' style='grid-column:1/-1'>Datos de contacto próximamente.</div>";
+    if (C.email) h += "<div class='item'><div class='l'>Correo</div><a href='mailto:" + G.esc(C.email) + "'>" + G.esc(C.email) + "</a></div>";
+    if (C.instagram) h += "<div class='item'><div class='l'>Instagram</div><a href='https://instagram.com/" + G.esc(C.instagram) + "' rel='noopener'>@" + G.esc(C.instagram) + "</a></div>";
+    var el = document.getElementById("contacto");
+    if (h) el.innerHTML = h; else { el.className = ""; el.innerHTML = G.vacio("Datos de contacto próximamente", "El correo y el Instagram aparecerán aquí."); }
   })();
 </script>
 </body>
