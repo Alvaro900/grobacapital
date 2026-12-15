@@ -54,6 +54,26 @@ nav.menu a.on { color: var(--ink); }
 .burger { display: none; background: none; border: 1px solid var(--line); border-radius: var(--r-s); padding: 7px 12px; font: 500 13px var(--sans); color: var(--ink); cursor: pointer; }
 
 /* Portada */
+/* Portada con foto: el logo centrado sobre el caballo */
+.portada { position: relative; min-height: calc(100svh - 71px); overflow: hidden; isolation: isolate; background: var(--granite); color: #f6f4ee; display: flex; align-items: flex-start; justify-content: center; }
+.portada-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -3; filter: saturate(.72) contrast(1.04) brightness(.86); }
+.portada::before { /* tono granito: más oscuro arriba (logo) y abajo (flecha) */
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(30,33,36,.62) 0%, rgba(30,33,36,.38) 38%, rgba(30,33,36,.12) 60%, rgba(30,33,36,.5) 100%),
+              radial-gradient(60% 45% at 50% 24%, rgba(30,33,36,.35), transparent 70%); }
+.portada::after { /* grano: disimula la compresión de la foto */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .2; pointer-events: none; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.portada-logo { margin-top: clamp(40px, 8svh, 96px); display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; filter: drop-shadow(0 2px 14px rgba(20,22,24,.45)); }
+.portada-logo svg { display: block; width: 100%; height: clamp(26px, 3.6vw, 44px); margin-bottom: clamp(10px, 1.4vw, 16px); overflow: visible; }
+.portada-logo b { display: block; font: 600 clamp(54px, 9vw, 118px)/1 var(--serif); letter-spacing: .16em; margin-right: -.16em; text-transform: uppercase; }
+.portada-logo span { display: block; font: 500 clamp(13px, 1.7vw, 21px)/1 var(--sans); letter-spacing: .6em; margin-right: -.6em; text-transform: uppercase; color: #dcdad3; margin-top: clamp(12px, 1.6vw, 20px); }
+.bajar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 44px; height: 44px; border: 1px solid rgba(246,244,238,.5); border-radius: 50%; display: grid; place-items: center; color: #f6f4ee; text-decoration: none; font-size: 18px; transition: background .2s, border-color .2s; }
+#intro { scroll-margin-top: 70px; }
+.bajar:hover { background: rgba(246,244,238,.12); border-color: #f6f4ee; }
+@media (prefers-reduced-motion: no-preference) { .bajar span { animation: bajar 2.4s ease-in-out infinite; } @keyframes bajar { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } } }
+@media (max-width: 860px) { .portada { min-height: 78svh; } .portada-foto { object-position: 47% 60%; } }
+
 .hero { background: var(--granite); color: #efede6; position: relative; overflow: hidden; isolation: isolate; }
 .hero::before { /* grano */
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .16; pointer-events: none;
