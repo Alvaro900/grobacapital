@@ -322,6 +322,31 @@ window.GrobaCartera = (function () {
     box.appendChild(tbl);
   }
 
+  function kpis(box) {
+    var s = stats();
+    if (!s) {
+      box.innerHTML = G.vacio("La cartera empieza pronto", "Aquí se publicará su rentabilidad acumulada y la variación de cada día.");
+      return null;
+    }
+    var idxN = G.esc(C.indiceNombre || "Índice");
+    box.innerHTML = "<div class='kpis two'>" +
+      tile("Rentabilidad acumulada", s.acumulada, 1, "desde el " + G.fecha(s.desde), true) +
+      tile("Último día", s.dia, 2, G.fecha(s.diaFecha)) +
+      "</div>" +
+      "<h2 class='kpi-h'>Riesgo</h2>" +
+      "<div class='kpis-risk'>" +
+      (C.riesgoOperacion ?
+        plainTile("Riesgo medio por operación", num(C.riesgoOperacion.media * 100, 1) + "\u00a0%", "del capital, al abrir cada operación") +
+        plainTile("Riesgo máximo por operación", num(C.riesgoOperacion.maximo * 100, 1) + "\u00a0%", "del capital, en una sola operación") : "") +
+      tile("Peor día", s.peor ? s.peor.r : null, 1, s.peor ? G.fecha(s.peor.fecha) : "hace falta más de un día") +
+      tile("Máxima caída", s.caida, 1, "desde un máximo") +
+      plainTile("Volatilidad", s.vol !== null ? num(s.vol * 100, 0) + "\u00a0%" : "—", "anualizada") +
+      plainTile("Riesgo frente al " + idxN, s.riesgo !== null ? num(s.riesgo, 1) + "\u00a0×" : "—",
+        "veces la volatilidad del índice") +
+      "</div>";
+    return s;
+  }
+
   return {
     pagina: function () {
       var info = document.getElementById("cartera-info");
