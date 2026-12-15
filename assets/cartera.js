@@ -13,17 +13,40 @@ window.GrobaCartera = (function () {
 
   function hasIdx() { return V.length > 1 && V[0].indice > 0 && V[V.length - 1].indice > 0; }
 
+  /* Rentabilidades diarias de una serie (valor o índice) */
+  function diarias(campo) {
+    var r = [];
+    for (var i = 1; i < V.length; i++) {
+      var a = V[i - 1][campo], b = V[i][campo];
+      if (a > 0 && b > 0) r.push({ fecha: V[i].fecha, r: b / a - 1 });
+    }
+    return r;
+  }
+  /* Volatilidad anualizada: desviación típica de las rentabilidades diarias × √252 */
+  function vol(r) {
+    if (r.length < 2) return null;
+    var m = r.reduce(function (s, x) { return s + x.r; }, 0) / r.length;
+    var v = r.reduce(function (s, x) { return s + (x.r - m) * (x.r - m); }, 0) / (r.length - 1);
+    return Math.sqrt(v) * Math.sqrt(252);
+  }
+
   function stats() {
     if (!V.length) return null;
     var first = V[0], last = V[V.length - 1], prev = V.length > 1 ? V[V.length - 2] : null;
     var peak = -Infinity, dd = 0;
     V.forEach(function (x) { peak = Math.max(peak, x.valor); dd = Math.min(dd, x.valor / peak - 1); });
+    var r = diarias("valor"), peor = null;
+    r.forEach(function (x) { if (!peor || x.r < peor.r) peor = x; });
+    var vc = vol(r), vi = hasIdx() ? vol(diarias("indice")) : null;
     return {
-      desde: first.fecha, hasta: last.fecha,
+      desde: first.fecha, hasta: last.fecha, sesiones: V.length,
       acumulada: last.valor / first.valor - 1,
       dia: prev ? last.valor / prev.valor - 1 : null,
       diaFecha: last.fecha,
       caida: dd,
+      peor: peor,
+      vol: vc,
+      riesgo: vc !== null && vi ? vc / vi : null,
       indice: hasIdx() ? last.indice / first.indice - 1 : null
     };
   }
@@ -40,6 +63,13 @@ window.GrobaCartera = (function () {
     return "<div class='kpi" + (hero ? " big" : "") + "'><div class='l'>" + l + "</div><div class='v'>" + signed(x, dec) + "</div>" +
       (s ? "<div class='s'>" + s + "</div>" : "") + "</div>";
   }
+
+  /* Cifra sin dirección (volatilidad, veces el riesgo del índice…) */
+  function plainTile(l, txt, sub) {
+    return "<div class='kpi'><div class='l'>" + l + "</div><div class='v'><span class='num'>" + txt + "</span></div>" +
+      (sub ? "<div class='s'>" + sub + "</div>" : "") + "</div>";
+  }
+  function num(x, dec) { return x.toLocaleString("es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
 
   /* Escala con marcas redondas (1, 2, 2,5 o 5 × 10^n) */
   function ticks(lo, hi, n) {
@@ -240,13 +270,22 @@ window.GrobaCartera = (function () {
       box.innerHTML = G.vacio("La cartera empieza pronto", "Aquí se publicará su rentabilidad acumulada y la variación de cada día.");
       return null;
     }
+    var idxN = G.esc(C.indiceNombre || "Índice");
     box.innerHTML = "<div class='kpis'>" +
       tile("Rentabilidad acumulada", s.acumulada, 1, "desde el " + G.fecha(s.desde), true) +
       "<div class='kpi-side'>" +
       tile("Último día", s.dia, 2, G.fecha(s.diaFecha)) +
+      (s.indice !== null ? tile(idxN, s.indice, 1, "mismo periodo") : "") +
+      plainTile("Sesiones", String(s.sesiones), "días de bolsa publicados") +
+      "</div></div>" +
+      "<h2 class='kpi-h'>Riesgo</h2>" +
+      "<div class='kpis-risk'>" +
+      tile("Peor día", s.peor ? s.peor.r : null, 1, s.peor ? G.fecha(s.peor.fecha) : "hace falta más de un día") +
       tile("Máxima caída", s.caida, 1, "desde un máximo") +
-      (s.indice !== null ? tile(G.esc(C.indiceNombre || "Índice"), s.indice, 1, "mismo periodo") : "") +
-      "</div></div>";
+      plainTile("Volatilidad", s.vol !== null ? num(s.vol * 100, 0) + "\u00a0%" : "—", "anualizada") +
+      plainTile("Riesgo frente al " + idxN, s.riesgo !== null ? num(s.riesgo, 1) + "\u00a0×" : "—",
+        "veces la volatilidad del índice") +
+      "</div>";
     return s;
   }
 
