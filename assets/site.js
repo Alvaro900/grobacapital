@@ -39,7 +39,7 @@
     var pinta = function () {
       pend = false;
       var h = window.innerHeight || 1, y = window.scrollY || 0, t = Math.min(1, y / (h * 0.9));
-      raiz.style.setProperty("--velo", (0.3 + 0.55 * t).toFixed(3));
+      raiz.style.setProperty("--velo", (0.18 + 0.67 * t).toFixed(3));
       raiz.style.setProperty("--logo", Math.max(0, 1 - y / (h * 0.45)).toFixed(3));
       cuerpo.classList.toggle("con-barra", y > h * 0.7);
     };
