@@ -280,6 +280,9 @@ window.GrobaCartera = (function () {
       "</div></div>" +
       "<h2 class='kpi-h'>Riesgo</h2>" +
       "<div class='kpis-risk'>" +
+      (C.riesgoOperacion ?
+        plainTile("Riesgo medio por operación", num(C.riesgoOperacion.media * 100, 1) + "\u00a0%", "del capital, al abrir cada operación") +
+        plainTile("Riesgo máximo por operación", num(C.riesgoOperacion.maximo * 100, 1) + "\u00a0%", "del capital, en una sola operación") : "") +
       tile("Peor día", s.peor ? s.peor.r : null, 1, s.peor ? G.fecha(s.peor.fecha) : "hace falta más de un día") +
       tile("Máxima caída", s.caida, 1, "desde un máximo") +
       plainTile("Volatilidad", s.vol !== null ? num(s.vol * 100, 0) + "\u00a0%" : "—", "anualizada") +
