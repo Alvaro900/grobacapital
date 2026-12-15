@@ -8,7 +8,7 @@ window.GrobaCartera = (function () {
   var C = window.CARTERA || {};
   var V = (C.valores || []).filter(function (x) { return x && x.fecha && x.valor > 0; })
     .sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
-  var COL = { cartera: "#14724a", indice: "#8d8b84", riesgo: "#3b5ba5", grid: "#e3dfd4", ink2: "#62645f", surface: "#f6f4ee" };
+  var COL = { cartera: "#3fa86e", indice: "#c2c0b8", riesgo: "#6a8ce0", grid: "rgba(246,244,238,.12)", ink2: "#b5b3ac", surface: "#26292c" };  // sobre fondo oscuro
   var SVGNS = "http://www.w3.org/2000/svg";
   var verRiesgo = false;  // al entrar, oculto: la línea de riesgo (escala derecha) se muestra con el botón
 
@@ -191,7 +191,7 @@ window.GrobaCartera = (function () {
     ends.forEach(function (e) {
       var ly = e.ly !== undefined ? e.ly : e.y, lx = X(V.length - 1) + 10 + RA;
       if (e.ly !== undefined || RA) el("line", { x1: X(V.length - 1) + 5, y1: e.y, x2: lx - 2, y2: ly, stroke: COL.ink2, "stroke-width": 1, opacity: .6 }, svg);
-      var t = el("text", { x: lx, y: ly - 1, "font-size": small ? 11 : 12, fill: "#17191a", "font-family": font, "font-weight": 600 }, svg);
+      var t = el("text", { x: lx, y: ly - 1, "font-size": small ? 11 : 12, fill: "#f1efe8", "font-family": font, "font-weight": 600 }, svg);
       t.textContent = G.pct(e.v / 100, 1, true);
       var n = el("text", { x: lx, y: ly + 12, "font-size": 10.5, fill: COL.ink2, "font-family": font }, svg);
       n.textContent = e.n;

@@ -33,6 +33,16 @@
     });
   }
 
+  // Fondo de foto fija en todas las páginas (en inicio ya viene en el HTML)
+  if (!document.querySelector(".fondo")) {
+    var fo = document.createElement("div");
+    fo.className = "fondo"; fo.setAttribute("aria-hidden", "true");
+    fo.innerHTML = '<img src="' + root + 'assets/groba-2000.jpg?v=2" srcset="' + root + 'assets/groba-1000.jpg?v=2 1000w, ' + root +
+      'assets/groba-2000.jpg?v=2 1478w" sizes="100vw" alt=""><div class="velo"></div>';
+    body.insertBefore(fo, body.firstChild);
+    document.documentElement.style.setProperty("--velo", "0.84");
+  }
+
   // Inicio: la foto se oscurece al bajar y la barra aparece al pasar la portada
   if (page === "inicio" && document.querySelector(".portada")) {
     var raiz = document.documentElement, cuerpo = document.body, pend = false;
