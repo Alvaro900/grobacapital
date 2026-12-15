@@ -5,9 +5,9 @@
   var page = body.getAttribute("data-page") || "";
   var root = body.getAttribute("data-root") || "./";
 
-  var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#2b2f33"/>' +
-    '<path d="M3 24 L11 12 L15 17 L20 8 L29 24 Z" fill="#f1efe9"/>' +
-    '<path d="M3 24 L11 12 L15 17 L20 8 L29 24" fill="none" stroke="#2f6b52" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  /* Logotipo: la cresta de Groba, trazada como una cotización, sobre el nombre. */
+  var LOGO = '<svg viewBox="0 0 170 26" aria-hidden="true" preserveAspectRatio="none">' +
+    '<path d="M0 24.0 L4 25.0 L8 22.8 L11 22.8 L14 20.1 L17 21.8 L20 17.2 L24 17.9 L27 15.8 L31 14.7 L36 13.8 L39 15.3 L44 16.4 L49 16.0 L52 18.4 L55 17.2 L58 16.7 L61 18.5 L66 17.4 L71 14.8 L76 14.5 L79 12.4 L84 11.9 L89 7.1 L92 7.8 L97 5.5 L104 3.0 L106 5.2 L108 6.0 L110 5.2 L112 5.2 L115 7.0 L118 5.2 L122 8.3 L126 10.3 L130 11.0 L133 9.7 L137 11.0 L141 12.1 L145 14.5 L150 14.4 L155 18.0 L159 18.1 L163 20.4 L168 22.7 L170 22.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
 
   var links = [
     ["inicio", "index.html", "Inicio"],
@@ -19,8 +19,8 @@
   var head = document.getElementById("top");
   if (head) {
     head.className = "top";
-    head.innerHTML = '<div class="wrap"><a class="brand" href="' + root + 'index.html">' + LOGO +
-      '<div><b>Groba</b><span>Capital</span></div></a>' +
+    head.innerHTML = '<div class="wrap"><a class="brand" href="' + root + 'index.html" aria-label="Groba Capital, inicio">' +
+      '<div class="wm">' + LOGO + '<b>Groba</b><span>Capital</span></div></a>' +
       '<button class="burger" aria-expanded="false" aria-controls="menu">Menú</button>' +
       '<nav class="menu" id="menu" aria-label="Principal">' +
       links.map(function (l) {
