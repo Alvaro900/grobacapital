@@ -344,10 +344,6 @@ window.GrobaCartera = (function () {
     if (!L.length) { box.hidden = true; return; }
     box.hidden = false;
     var corta = function (iso) { var p = iso.split("-"); return (+p[2]) + " " + G.MESES[+p[1] - 1]; };
-    var dur = function (a, b) {
-      var d = Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-      return d <= 0 ? "mismo día" : d === 1 ? "1 día" : d + " días";
-    };
     var pp = function (x) {
       var v = x * 100;
       return (v > 0 ? "+" : "") + num(v, v !== 0 && Math.abs(v) < 10 ? 2 : 1).replace("-", "\u2212") + "\u00a0pp";
@@ -363,15 +359,14 @@ window.GrobaCartera = (function () {
     };
     var velo = function (t) { return "<span class='velado' aria-hidden='true'>" + t + "</span><span class='sr'>oculto</span>"; };
     var filas = L.slice().reverse().map(function (o) {
-      return "<tr><td>" + velo(relleno(o.n, 3, 4)) + "</td><td class='xo'>" + velo(o.n % 2 ? "Opción xxxx" : "Opción xxx") + "</td><td>" + corta(o.fecha) + "</td><td class='x'>" + corta(o.cierre) + "</td>" +
-        "<td class='dim x'>" + dur(o.fecha, o.cierre) + "</td>" +
+      return "<tr><td>" + velo(relleno(o.n, 3, 4)) + "</td><td class='xo'>" + velo(o.n % 2 ? "Opción xxxx" : "Opción xxx") + "</td><td>" + corta(o.cierre) + "</td>" +
         "<td class='r'>" + num(o.riesgo * 100, 1) + "\u00a0%</td>" +
         "<td class='r " + cl(o.rentabilidad) + "'>" + G.pct(o.rentabilidad, 1, true) + "</td>" +
         "<td class='r " + cl(o.aportacion) + "'>" + pp(o.aportacion) + "</td></tr>";
     }).join("");
     box.innerHTML = "<div class='ops-head'><h2>Operaciones cerradas</h2><span>" + L.length + " cerradas · " + gan +
       " con ganancia</span></div><div class='ops-scroll'><table class='ops'><thead><tr>" +
-      "<th scope='col'>Ticker</th><th scope='col' class='xo'>Operación</th><th scope='col'>Apertura</th><th scope='col' class='x'>Cierre</th><th scope='col' class='x'>Duración</th>" +
+      "<th scope='col'>Ticker</th><th scope='col' class='xo'>Operación</th><th scope='col'>Cierre</th>" +
       "<th scope='col' class='r'>Peso</th><th scope='col' class='r'><span class='lg'>Rentabilidad</span><span class='sm'>Rent.</span></th><th scope='col' class='r'><span class='lg'>Aportación</span><span class='sm'>Aport.</span></th>" +
       "</tr></thead><tbody>" + filas + "</tbody></table></div>";
   }
