@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body data-page="cartera" data-root="./">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -32,26 +32,24 @@
   <section class="block"><div class="wrap">
     <div id="kpis"></div>
     <div class="chart" id="grafico"></div>
+    <section class="ops-panel" id="cerradas" hidden aria-label="Operaciones cerradas"></section>
     <div class="callout space">
       Groba Capital no es un fondo de inversión, no gestiona dinero de terceros y no presta asesoramiento financiero.
       Esta cartera se publica sólo para que pueda juzgarse el análisis. No es una invitación a copiarla ni una
       recomendación de compra o venta. Rentabilidades pasadas no garantizan rentabilidades futuras.
     </div>
     <p class="note">Cómo se calcula: la rentabilidad acumulada compara el valor de la cartera de la última fecha con el del primer día;
-      la del último día, con el día anterior. La máxima caída es el mayor descenso desde un máximo previo y el peor día, la mayor pérdida en una sola sesión.
-      La volatilidad es la desviación típica de las rentabilidades diarias, anualizada (× √252); el riesgo frente al índice
-      divide esa volatilidad entre la del S&amp;P 500 en las mismas fechas: 2 × significa que la cartera oscila el doble.
-      El riesgo por operación es lo pagado al abrir cada operación (en opciones compradas, lo máximo que se puede perder)
-      dividido entre el capital de ese momento; se publican la media y el máximo. Con pocas sesiones estas medidas son poco fiables. Es una rentabilidad ponderada por tiempo:
+      la del último día, con el día anterior. El riesgo por operación, que se ve con el botón del gráfico, es lo pagado al abrir cada operación
+      (en opciones compradas, lo máximo que se puede perder) dividido entre el capital de ese momento. En la tabla de operaciones cerradas, el peso es ese riesgo; la rentabilidad, lo cobrado al cerrar frente a lo pagado al abrir (una opción que vence sin valor es −100 %); y la aportación, peso × rentabilidad, en puntos del capital que había al abrirla. Es una rentabilidad ponderada por tiempo:
       las aportaciones o retiradas de dinero no cuentan como rentabilidad. El S&amp;P 500 se mide con el precio de cierre
       del ETF SPY, en dólares y sin dividendos.</p>
   </div></section>
 </main>
 <footer id="foot"></footer>
-<script src="datos/config.js"></script>
-<script src="datos/cartera.js"></script>
+<script src="datos/config.js?v=17"></script>
+<script src="datos/cartera.js?v=22"></script>
 <script src="assets/site.js?v=15"></script>
-<script src="assets/cartera.js?v=15"></script>
+<script src="assets/cartera.js?v=22"></script>
 <script>GrobaCartera.pagina();</script>
 </body>
 </html>

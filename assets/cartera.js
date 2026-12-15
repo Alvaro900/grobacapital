@@ -332,19 +332,48 @@ window.GrobaCartera = (function () {
     box.innerHTML = "<div class='kpis two'>" +
       tile("Rentabilidad acumulada", s.acumulada, 1, "desde el " + G.fecha(s.desde), true) +
       tile("Último día", s.dia, 2, G.fecha(s.diaFecha)) +
-      "</div>" +
-      "<h2 class='kpi-h'>Riesgo</h2>" +
-      "<div class='kpis-risk'>" +
-      (C.riesgoOperacion ?
-        plainTile("Riesgo medio por operación", num(C.riesgoOperacion.media * 100, 1) + "\u00a0%", "del capital, al abrir cada operación") +
-        plainTile("Riesgo máximo por operación", num(C.riesgoOperacion.maximo * 100, 1) + "\u00a0%", "del capital, en una sola operación") : "") +
-      tile("Peor día", s.peor ? s.peor.r : null, 1, s.peor ? G.fecha(s.peor.fecha) : "hace falta más de un día") +
-      tile("Máxima caída", s.caida, 1, "desde un máximo") +
-      plainTile("Volatilidad", s.vol !== null ? num(s.vol * 100, 0) + "\u00a0%" : "—", "anualizada") +
-      plainTile("Riesgo frente al " + idxN, s.riesgo !== null ? num(s.riesgo, 1) + "\u00a0×" : "—",
-        "veces la volatilidad del índice") +
       "</div>";
     return s;
+  }
+
+  /* Operaciones cerradas: número, días de apertura y cierre, peso (% del capital al abrir),
+     rentabilidad de la operación y aportación (peso × rentabilidad, en puntos del capital al abrir).
+     Sin instrumentos ni importes. */
+  function cerradas(box) {
+    var L = (C.operaciones || []).filter(function (o) { return o && o.cierre && typeof o.rentabilidad === "number"; });
+    if (!L.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var corta = function (iso) { var p = iso.split("-"); return (+p[2]) + " " + G.MESES[+p[1] - 1]; };
+    var dur = function (a, b) {
+      var d = Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+      return d <= 0 ? "mismo día" : d === 1 ? "1 día" : d + " días";
+    };
+    var pp = function (x) {
+      var v = x * 100;
+      return (v > 0 ? "+" : "") + num(v, v !== 0 && Math.abs(v) < 10 ? 2 : 1).replace("-", "\u2212") + "\u00a0pp";
+    };
+    var cl = function (x) { return x > 0 ? "up" : x < 0 ? "down" : ""; };
+    var gan = L.filter(function (o) { return o.rentabilidad > 0; }).length;
+    // Ticker y tipo de operación se muestran velados: el texto es de relleno (no son los reales,
+    // que no se publican), así que no se pueden leer ni en el código de la página.
+    var relleno = function (n, a, b) {
+      var L2 = "ABCDEFGHJKLMNPRSTUVWXYZ", w = "", k = a + ((n * 7) % (b - a + 1));
+      for (var i = 0; i < k; i++) w += L2.charAt((n * 13 + i * 5) % L2.length);
+      return w;
+    };
+    var velo = function (t) { return "<span class='velado' aria-hidden='true'>" + t + "</span><span class='sr'>oculto</span>"; };
+    var filas = L.slice().reverse().map(function (o) {
+      return "<tr><td>" + velo(relleno(o.n, 3, 4)) + "</td><td class='xo'>" + velo(o.n % 2 ? "Opción xxxx" : "Opción xxx") + "</td><td>" + corta(o.fecha) + "</td><td class='x'>" + corta(o.cierre) + "</td>" +
+        "<td class='dim x'>" + dur(o.fecha, o.cierre) + "</td>" +
+        "<td class='r'>" + num(o.riesgo * 100, 1) + "\u00a0%</td>" +
+        "<td class='r " + cl(o.rentabilidad) + "'>" + G.pct(o.rentabilidad, 1, true) + "</td>" +
+        "<td class='r " + cl(o.aportacion) + "'>" + pp(o.aportacion) + "</td></tr>";
+    }).join("");
+    box.innerHTML = "<div class='ops-head'><h2>Operaciones cerradas</h2><span>" + L.length + " cerradas · " + gan +
+      " con ganancia</span></div><div class='ops-scroll'><table class='ops'><thead><tr>" +
+      "<th scope='col'>Ticker</th><th scope='col' class='xo'>Operación</th><th scope='col'>Apertura</th><th scope='col' class='x'>Cierre</th><th scope='col' class='x'>Duración</th>" +
+      "<th scope='col' class='r'>Peso</th><th scope='col' class='r'><span class='lg'>Rentabilidad</span><span class='sm'>Rent.</span></th><th scope='col' class='r'><span class='lg'>Aportación</span><span class='sm'>Aport.</span></th>" +
+      "</tr></thead><tbody>" + filas + "</tbody></table></div>";
   }
 
   return {
@@ -358,6 +387,7 @@ window.GrobaCartera = (function () {
       var gr = document.getElementById("grafico"), w0 = gr.clientWidth;
       gr.style.display = V.length < 2 ? "none" : "";
       chart(gr);
+      var oc = document.getElementById("cerradas"); if (oc) cerradas(oc);
       window.addEventListener("resize", function () {  // redibuja al cambiar el ancho (móvil girado, ventana)
         var w = gr.clientWidth; if (Math.abs(w - w0) > 40) { w0 = w; chart(gr); }
       });
