@@ -65,9 +65,9 @@ nav.menu a.on { color: var(--ink); }
 .portada { position: relative; min-height: 100svh; color: #f6f4ee; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(180deg, rgba(27,30,33,.5) 0%, rgba(27,30,33,.15) 45%, transparent 65%); }
 .portada-logo { margin-top: 0; position: relative; top: 0; display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; filter: drop-shadow(0 2px 14px rgba(20,22,24,.45)); transition: opacity .2s linear; opacity: var(--logo, 1); }
-.portada-logo svg { display: block; width: 100%; height: clamp(26px, 3.6vw, 44px); margin-bottom: clamp(10px, 1.4vw, 16px); overflow: visible; }
-.portada-logo b { display: block; font: 600 clamp(54px, 9vw, 118px)/1 var(--serif); letter-spacing: .16em; margin-right: -.16em; text-transform: uppercase; }
-.portada-logo span { display: block; font: 500 clamp(13px, 1.7vw, 21px)/1 var(--sans); letter-spacing: .6em; margin-right: -.6em; text-transform: uppercase; color: #dcdad3; margin-top: clamp(12px, 1.6vw, 20px); }
+.portada-logo svg { display: block; width: 100%; height: clamp(22px, 3.1vw, 38px); margin-bottom: clamp(9px, 1.2vw, 14px); overflow: visible; }
+.portada-logo b { display: block; font: 600 clamp(46px, 7.7vw, 100px)/1 var(--serif); letter-spacing: .16em; margin-right: -.16em; text-transform: uppercase; }
+.portada-logo span { display: block; font: 500 clamp(12px, 1.45vw, 18px)/1 var(--sans); letter-spacing: .6em; margin-right: -.6em; text-transform: uppercase; color: #dcdad3; margin-top: clamp(10px, 1.4vw, 17px); }
 #intro { scroll-margin-top: 70px; }
 @media (prefers-reduced-motion: no-preference) { @media (max-width: 860px) { .fondo img { object-position: 47% 55%; } }
 
