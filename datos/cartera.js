@@ -1,23 +1,22 @@
-/* Cartera pública. Se actualiza A MANO cuando quieras (no hace falta todos los días).
-   Sólo se publica la rentabilidad: no hay posiciones, instrumentos ni operaciones.
-
-   valores: el valor de la cartera en cada fecha (en base 100 o en dinero, da igual: sólo se publican porcentajes).
-            La rentabilidad acumulada y la variación del día se calculan solas a partir de esta lista.
-            Si metes o sacas dinero de la cuenta, no apuntes el saldo (contaría como ganancia o pérdida):
-            apunta el valor en base 100 (valor liquidativo por participación).
-   indice:  (opcional) el valor del índice de referencia en esas mismas fechas, para compararte.
-
-   Ejemplo:
-   inicio: "2026-12-15",
-   valores: [
-     { fecha: "2026-12-15", valor: 100.00, indice: 6050.2 },
-     { fecha: "2026-12-16", valor: 101.20, indice: 6071.9 }
-   ]
-*/
+/* Cartera pública de Groba Capital.
+   Generado por actualizar_cartera.py el 2026-12-15 a partir de la cuenta real.
+   valor: base 100, rentabilidad ponderada por tiempo (los ingresos y retiradas no cuentan).
+   indice: cierre del S&P 500 (ETF SPY) el mismo día.
+   Solo hay porcentajes: ni posiciones, ni operaciones, ni importes. */
 window.CARTERA = {
   nombre: "Cartera Groba",
-  dinero: "simulado",        // "real" o "simulado" (se muestra en la página)
+  dinero: "real",
   indiceNombre: "S&P 500",
-  inicio: "",
-  valores: []
+  inicio: "2026-12-02",
+  valores: [
+    { fecha: "2026-12-02", valor: 100.0000, indice: 736.33 },
+    { fecha: "2026-12-03", valor: 483.5637, indice: 737.97 },
+    { fecha: "2026-12-04", valor: 536.1411, indice: 723.12 },
+    { fecha: "2026-12-07", valor: 566.6061, indice: 720.00 },
+    { fecha: "2026-12-08", valor: 621.4517, indice: 721.19 },
+    { fecha: "2026-12-09", valor: 3425.1725, indice: 720.92 },
+    { fecha: "2026-12-10", valor: 3518.0837, indice: 699.50 },
+    { fecha: "2026-12-11", valor: 2707.5006, indice: 708.13 },
+    { fecha: "2026-12-14", valor: 2682.5713, indice: 701.20 }
+  ]
 };
