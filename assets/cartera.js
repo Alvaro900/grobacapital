@@ -459,13 +459,10 @@ window.GrobaCartera = (function () {
       return null;
     }
     var idxN = G.esc(C.indiceNombre || "Índice");
-    box.innerHTML = "<div class='kpis'>" +
+    box.innerHTML = "<div class='kpis two'>" +
       tile("Rentabilidad acumulada", s.acumulada, 1, "desde el " + G.fecha(s.desde), true) +
-      "<div class='kpi-side'>" +
       tile("Último día", s.dia, 2, G.fecha(s.diaFecha)) +
-      (s.indice !== null ? tile(idxN, s.indice, 1, "mismo periodo") : "") +
-      plainTile("Sesiones", String(s.sesiones), "días de bolsa publicados") +
-      "</div></div>" +
+      "</div>" +
       "<h2 class='kpi-h'>Riesgo</h2>" +
       "<div class='kpis-risk'>" +
       (C.riesgoOperacion ?
