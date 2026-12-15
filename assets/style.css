@@ -54,25 +54,41 @@ nav.menu a.on { color: var(--ink); }
 .burger { display: none; background: none; border: 1px solid var(--line); border-radius: var(--r-s); padding: 7px 12px; font: 500 13px var(--sans); color: var(--ink); cursor: pointer; }
 
 /* Portada */
-/* Portada con foto: el logo centrado sobre el caballo */
-.portada { position: relative; min-height: calc(100svh - 71px); overflow: hidden; isolation: isolate; background: var(--granite); color: #f6f4ee; display: flex; align-items: flex-start; justify-content: center; }
-.portada-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -3; filter: saturate(.72) contrast(1.04) brightness(.86); }
-.portada::before { /* tono granito: más oscuro arriba (logo) y abajo (flecha) */
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background: linear-gradient(180deg, rgba(30,33,36,.62) 0%, rgba(30,33,36,.38) 38%, rgba(30,33,36,.12) 60%, rgba(30,33,36,.5) 100%),
-              radial-gradient(60% 45% at 50% 24%, rgba(30,33,36,.35), transparent 70%); }
-.portada::after { /* grano: disimula la compresión de la foto */
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .2; pointer-events: none; mix-blend-mode: overlay;
+/* Portada (sólo inicio): la foto queda fija detrás de toda la página y se oscurece al bajar;
+   la barra de arriba no está al entrar y aparece al pasar la portada. */
+.fondo { position: fixed; inset: 0; z-index: -1; background: var(--granite-2); pointer-events: none; }
+.fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(.72) contrast(1.04) brightness(.86); }
+.fondo .velo { position: absolute; inset: 0; background: #1b1e21; opacity: var(--velo, .3); }
+.fondo::after { /* grano: disimula la compresión de la foto */
+  content: ""; position: absolute; inset: 0; opacity: .2; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.portada-logo { margin-top: clamp(40px, 8svh, 96px); display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; filter: drop-shadow(0 2px 14px rgba(20,22,24,.45)); }
+.portada { position: relative; min-height: 100svh; color: #f6f4ee; display: flex; align-items: flex-start; justify-content: center;
+  background: linear-gradient(180deg, rgba(27,30,33,.5) 0%, rgba(27,30,33,.15) 45%, transparent 65%); }
+.portada-logo { margin-top: clamp(80px, 16svh, 170px); display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; filter: drop-shadow(0 2px 14px rgba(20,22,24,.45)); transition: opacity .2s linear; opacity: var(--logo, 1); }
 .portada-logo svg { display: block; width: 100%; height: clamp(26px, 3.6vw, 44px); margin-bottom: clamp(10px, 1.4vw, 16px); overflow: visible; }
 .portada-logo b { display: block; font: 600 clamp(54px, 9vw, 118px)/1 var(--serif); letter-spacing: .16em; margin-right: -.16em; text-transform: uppercase; }
 .portada-logo span { display: block; font: 500 clamp(13px, 1.7vw, 21px)/1 var(--sans); letter-spacing: .6em; margin-right: -.6em; text-transform: uppercase; color: #dcdad3; margin-top: clamp(12px, 1.6vw, 20px); }
-.bajar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 44px; height: 44px; border: 1px solid rgba(246,244,238,.5); border-radius: 50%; display: grid; place-items: center; color: #f6f4ee; text-decoration: none; font-size: 18px; transition: background .2s, border-color .2s; }
-#intro { scroll-margin-top: 70px; }
+.bajar { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 44px; height: 44px; border: 1px solid rgba(246,244,238,.5); border-radius: 50%; display: grid; place-items: center; color: #f6f4ee; text-decoration: none; font-size: 18px; transition: background .2s, border-color .2s; }
 .bajar:hover { background: rgba(246,244,238,.12); border-color: #f6f4ee; }
+#intro { scroll-margin-top: 70px; }
 @media (prefers-reduced-motion: no-preference) { .bajar span { animation: bajar 2.4s ease-in-out infinite; } @keyframes bajar { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } } }
-@media (max-width: 860px) { .portada { min-height: 78svh; } .portada-foto { object-position: 47% 60%; } }
+@media (max-width: 860px) { .fondo img { object-position: 47% 55%; } }
+
+/* Inicio en oscuro: el contenido pasa por encima de la foto oscurecida */
+body[data-page="inicio"] {
+  --paper: #1f2326; --paper-2: rgba(246,244,238,.07); --paper-3: rgba(246,244,238,.04);
+  --ink: #f1efe8; --ink-2: #c9c7c0; --muted: #9b9d99; --line: rgba(246,244,238,.16); --line-2: rgba(246,244,238,.1);
+  --pine: #a8c9b6; --pine-2: #a8c9b6; --up: #7cc79a; --down: #e39580;
+  background: var(--granite-2); }
+body[data-page="inicio"] .top { position: fixed; left: 0; right: 0; background: rgba(27,30,33,.72); border-bottom-color: rgba(246,244,238,.1);
+  transform: translateY(-100%); opacity: 0; transition: transform .45s var(--ease), opacity .35s var(--ease); }
+body[data-page="inicio"].con-barra .top, body[data-page="inicio"] .top:focus-within { transform: none; opacity: 1; }
+body[data-page="inicio"] .hero, body[data-page="inicio"] section.block, body[data-page="inicio"] footer.foot { background: transparent; }
+body[data-page="inicio"] .hero::before, body[data-page="inicio"] .hero::after { display: none; }
+body[data-page="inicio"] .kpis { border-top-color: rgba(246,244,238,.5); }
+body[data-page="inicio"] .reports .tag { background: rgba(168,201,182,.12); }
+body[data-page="inicio"] footer.foot { border-top: 1px solid var(--line); }
+@media (max-width: 860px) { body[data-page="inicio"] nav.menu { background: rgba(27,30,33,.96); } }
 
 .hero { background: var(--granite); color: #efede6; position: relative; overflow: hidden; isolation: isolate; }
 .hero::before { /* grano */

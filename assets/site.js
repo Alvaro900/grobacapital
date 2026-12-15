@@ -33,6 +33,21 @@
     });
   }
 
+  // Inicio: la foto se oscurece al bajar y la barra aparece al pasar la portada
+  if (page === "inicio" && document.querySelector(".portada")) {
+    var raiz = document.documentElement, cuerpo = document.body, pend = false;
+    var pinta = function () {
+      pend = false;
+      var h = window.innerHeight || 1, y = window.scrollY || 0, t = Math.min(1, y / (h * 0.9));
+      raiz.style.setProperty("--velo", (0.3 + 0.55 * t).toFixed(3));
+      raiz.style.setProperty("--logo", Math.max(0, 1 - y / (h * 0.45)).toFixed(3));
+      cuerpo.classList.toggle("con-barra", y > h * 0.7);
+    };
+    window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
+    window.addEventListener("resize", pinta);
+    pinta();
+  }
+
   var foot = document.getElementById("foot");
   if (foot) {
     var C = window.GROBA || {};

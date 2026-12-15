@@ -17,16 +17,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body data-page="inicio" data-root="./">
 <a class="skip" href="#main">Saltar al contenido</a>
+<div class="fondo" aria-hidden="true">
+  <img src="assets/groba-2000.jpg" srcset="assets/groba-1000.jpg 1000w, assets/groba-2000.jpg 2000w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="velo"></div>
+</div>
 <header id="top"></header>
 
 <main id="main">
-  <section class="portada" aria-label="Groba Capital">
-    <img class="portada-foto" src="assets/groba-2000.jpg" srcset="assets/groba-1000.jpg 1000w, assets/groba-2000.jpg 2000w" sizes="100vw"
-      alt="Caballo salvaje en la Serra da Groba, con la ría de Vigo al fondo" fetchpriority="high">
+  <section class="portada" aria-label="Groba Capital: caballo salvaje en la Serra da Groba, con la ría de Vigo al fondo">
     <div class="portada-logo" role="img" aria-label="Groba Capital">
       <svg viewBox="0 0 170 26" aria-hidden="true" preserveAspectRatio="none"><path d="M0 24.0 L4 25.0 L8 22.8 L11 22.8 L14 20.1 L17 21.8 L20 17.2 L24 17.9 L27 15.8 L31 14.7 L36 13.8 L39 15.3 L44 16.4 L49 16.0 L52 18.4 L55 17.2 L58 16.7 L61 18.5 L66 17.4 L71 14.8 L76 14.5 L79 12.4 L84 11.9 L89 7.1 L92 7.8 L97 5.5 L104 3.0 L106 5.2 L108 6.0 L110 5.2 L112 5.2 L115 7.0 L118 5.2 L122 8.3 L126 10.3 L130 11.0 L133 9.7 L137 11.0 L141 12.1 L145 14.5 L150 14.4 L155 18.0 L159 18.1 L163 20.4 L168 22.7 L170 22.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
       <b aria-hidden="true">Groba</b><span aria-hidden="true">Capital</span>
@@ -35,10 +37,6 @@
   </section>
 
   <section class="hero" id="intro">
-    <svg class="ridge" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 300 L0 205 L120 150 L210 186 L330 96 L430 158 L520 122 L640 44 L760 150 L860 112 L980 172 L1080 132 L1200 168 L1200 300 Z" fill="#2b302f"/>
-      <path d="M0 300 L0 248 L150 206 L280 234 L420 182 L560 224 L700 172 L840 214 L980 190 L1100 228 L1200 206 L1200 300 Z" fill="#1e2124"/>
-    </svg>
     <div class="wrap">
       <div class="kicker rise">Groba Capital · Desde 2026</div>
       <h1 class="rise d1">Análisis <em>independiente</em> de los mercados.</h1>
@@ -92,9 +90,9 @@
 <script src="datos/config.js"></script>
 <script src="datos/informes.js"></script>
 <script src="datos/cartera.js"></script>
-<script src="assets/site.js"></script>
-<script src="assets/informes.js"></script>
-<script src="assets/cartera.js"></script>
+<script src="assets/site.js?v=12"></script>
+<script src="assets/informes.js?v=12"></script>
+<script src="assets/cartera.js?v=12"></script>
 <script>
   GrobaInformes.lista(document.getElementById("ultimos"), 3);
   GrobaCartera.resumen(document.getElementById("resumen-cartera"));
