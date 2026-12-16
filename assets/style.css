@@ -57,7 +57,7 @@ nav.menu a.on { color: var(--ink); }
 /* Portada (sólo inicio): la foto queda fija detrás de toda la página y se oscurece al bajar;
    la barra de arriba no está al entrar y aparece al pasar la portada. */
 .fondo { position: fixed; inset: 0; z-index: -1; background: var(--granite-2); pointer-events: none; }
-.fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: saturate(.85) contrast(1.04) brightness(.98); }
+.fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; filter: saturate(.85) contrast(1.04) brightness(.98); }
 .fondo .velo { position: absolute; inset: 0; background: #1b1e21; opacity: var(--velo, .18); }
 .fondo::after { /* grano: disimula la compresión de la foto */
   content: ""; position: absolute; inset: 0; opacity: .2; mix-blend-mode: overlay;
@@ -69,7 +69,8 @@ nav.menu a.on { color: var(--ink); }
 .portada-logo b { display: block; font: 600 clamp(46px, 7.7vw, 100px)/1 var(--serif); letter-spacing: .16em; margin-right: -.16em; text-transform: uppercase; }
 .portada-logo span { display: block; font: 500 clamp(12px, 1.45vw, 18px)/1 var(--sans); letter-spacing: .6em; margin-right: -.6em; text-transform: uppercase; color: #dcdad3; margin-top: clamp(10px, 1.4vw, 17px); }
 #intro { scroll-margin-top: 70px; }
-@media (prefers-reduced-motion: no-preference) { @media (max-width: 860px) { .fondo img { object-position: 47% 55%; } }
+@media (max-aspect-ratio: 4/3) { .fondo { overflow: hidden; } .fondo img { position: absolute; left: 0; bottom: 0; height: 126%; max-width: none; object-position: 36% 100%; } }
+
 
 /* Toda la web en oscuro: el contenido pasa por encima de la foto oscurecida */
 body {

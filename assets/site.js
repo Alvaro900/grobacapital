@@ -37,8 +37,8 @@
   if (!document.querySelector(".fondo")) {
     var fo = document.createElement("div");
     fo.className = "fondo"; fo.setAttribute("aria-hidden", "true");
-    fo.innerHTML = '<img src="' + root + 'assets/groba-2000.jpg?v=2" srcset="' + root + 'assets/groba-1000.jpg?v=2 1000w, ' + root +
-      'assets/groba-2000.jpg?v=2 1478w" sizes="100vw" alt=""><div class="velo"></div>';
+    fo.innerHTML = '<img src="' + root + 'assets/cies-2400.jpg" srcset="' + root + 'assets/cies-1200.jpg 1200w, ' + root +
+      'assets/cies-2400.jpg 2400w" sizes="max(100vw, 168vh)" alt=""><div class="velo"></div>';
     body.insertBefore(fo, body.firstChild);
     document.documentElement.style.setProperty("--velo", "0.84");
   }
@@ -66,7 +66,9 @@
       "<p>Análisis independiente de empresas y mercados. " +
       "Groba Capital no es un fondo de inversión, no gestiona dinero de terceros y no presta asesoramiento financiero. " +
       "Nada de lo publicado es una recomendación de compra o venta.</p>" +
-      "<p>© " + new Date().getFullYear() + " Groba Capital</p></div>" +
+      "<p>© " + new Date().getFullYear() + " Groba Capital</p>" +
+      '<p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Illas_Cies._Cies_Islands.jpg" rel="noopener">«Illas Cíes»</a>, de Noel Feans, ' +
+      '<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, recortada y oscurecida.</p></div>' +
       '<div class="links"><a href="' + root + 'informes.html">Informes</a><a href="' + root + 'cartera.html">Cartera</a>' +
       '<a href="' + root + 'contacto.html">Contacto</a><a href="' + root + 'aviso-legal.html">Aviso legal</a>' +
       (C.instagram ? '<a href="https://instagram.com/' + C.instagram + '" rel="noopener">Instagram @' + C.instagram + "</a>" : "") +
