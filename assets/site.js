@@ -37,8 +37,8 @@
   if (!document.querySelector(".fondo")) {
     var fo = document.createElement("div");
     fo.className = "fondo"; fo.setAttribute("aria-hidden", "true");
-    fo.innerHTML = '<img src="' + root + 'assets/cies-2400.jpg" srcset="' + root + 'assets/cies-1200.jpg 1200w, ' + root +
-      'assets/cies-2400.jpg 2400w" sizes="max(100vw, 168vh)" alt=""><div class="velo"></div>';
+    fo.innerHTML = '<img src="' + root + 'assets/bolsa-2400.jpg" srcset="' + root + 'assets/bolsa-1200.jpg 1200w, ' + root +
+      'assets/bolsa-2400.jpg 2400w" sizes="max(100vw, 168vh)" alt=""><div class="velo"></div>';
     body.insertBefore(fo, body.firstChild);
     document.documentElement.style.setProperty("--velo", "0.84");
   }
@@ -49,7 +49,7 @@
     var pinta = function () {
       pend = false;
       var h = window.innerHeight || 1, y = window.scrollY || 0, t = Math.min(1, y / (h * 0.9));
-      raiz.style.setProperty("--velo", (0.18 + 0.67 * t).toFixed(3));
+      raiz.style.setProperty("--velo", (0.55 + 0.30 * t).toFixed(3));
       raiz.style.setProperty("--logo", Math.max(0, 1 - y / (h * 0.45)).toFixed(3));
       cuerpo.classList.toggle("con-barra", y > h * 0.7);
     };
@@ -67,8 +67,8 @@
       "Groba Capital no es un fondo de inversión, no gestiona dinero de terceros y no presta asesoramiento financiero. " +
       "Nada de lo publicado es una recomendación de compra o venta.</p>" +
       "<p>© " + new Date().getFullYear() + " Groba Capital</p>" +
-      '<p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Illas_Cies._Cies_Islands.jpg" rel="noopener">«Illas Cíes»</a>, de Noel Feans, ' +
-      '<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, recortada y oscurecida.</p></div>' +
+      '<p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Interior_del_Palacio_de_la_Bolsa,_Madrid,_Espa%C3%B1a,_2017_29.jpg" rel="noopener">«Interior del Palacio de la Bolsa, Madrid»</a>, de Benjamín Núñez González, ' +
+      '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, recortada y oscurecida.</p></div>' +
       '<div class="links"><a href="' + root + 'informes.html">Informes</a><a href="' + root + 'cartera.html">Cartera</a>' +
       '<a href="' + root + 'contacto.html">Contacto</a><a href="' + root + 'aviso-legal.html">Aviso legal</a>' +
       (C.instagram ? '<a href="https://instagram.com/' + C.instagram + '" rel="noopener">Instagram @' + C.instagram + "</a>" : "") +
