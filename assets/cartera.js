@@ -349,7 +349,6 @@ window.GrobaCartera = (function () {
       return (v > 0 ? "+" : "") + num(v, v !== 0 && Math.abs(v) < 10 ? 2 : 1).replace("-", "\u2212") + "\u00a0pp";
     };
     var cl = function (x) { return x > 0 ? "up" : x < 0 ? "down" : ""; };
-    var gan = L.filter(function (o) { return o.rentabilidad > 0; }).length;
     // Ticker y tipo de operación se muestran velados: el texto es de relleno (no son los reales,
     // que no se publican), así que no se pueden leer ni en el código de la página.
     var relleno = function (n, a, b) {
@@ -364,8 +363,7 @@ window.GrobaCartera = (function () {
         "<td class='r " + cl(o.rentabilidad) + "'>" + G.pct(o.rentabilidad, 1, true) + "</td>" +
         "<td class='r " + cl(o.aportacion) + "'>" + pp(o.aportacion) + "</td></tr>";
     }).join("");
-    box.innerHTML = "<div class='ops-head'><h2>Operaciones cerradas</h2><span>" + L.length + " cerradas · " + gan +
-      " con ganancia</span></div><div class='ops-scroll'><table class='ops'><thead><tr>" +
+    box.innerHTML = "<div class='ops-head'><h2>Operaciones cerradas</h2></div><div class='ops-scroll'><table class='ops'><thead><tr>" +
       "<th scope='col'>Ticker</th><th scope='col' class='xo'>Operación</th><th scope='col'>Cierre</th>" +
       "<th scope='col' class='r'>Peso</th><th scope='col' class='r'><span class='lg'>Rentabilidad</span><span class='sm'>Rent.</span></th><th scope='col' class='r'><span class='lg'>Aportación</span><span class='sm'>Aport.</span></th>" +
       "</tr></thead><tbody>" + filas + "</tbody></table></div>";
